@@ -3,9 +3,9 @@ import { MapPin, Phone } from "lucide-react";
 
 const CTASection = () => {
   return (
-    <section className="section-padding bg-gradient-dark relative overflow-hidden">
+    <section className="section-padding bg-gradient-cream relative overflow-hidden">
       {/* Background glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-fire/5 rounded-full blur-3xl" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-fire/10 rounded-full blur-3xl" />
       
       <div className="container-tight relative z-10">
         <div className="text-center max-w-3xl mx-auto">

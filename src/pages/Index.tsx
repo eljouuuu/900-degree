@@ -1,6 +1,5 @@
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
-import SocialProof from "@/components/SocialProof";
 import SignatureItems from "@/components/SignatureItems";
 import TheCraft from "@/components/TheCraft";
 import Experience from "@/components/Experience";
@@ -12,7 +11,6 @@ const Index = () => {
     <main className="min-h-screen bg-background">
       <Navbar />
       <Hero />
-      <SocialProof />
       <div id="menu">
         <SignatureItems />
       </div>

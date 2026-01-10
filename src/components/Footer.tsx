@@ -2,7 +2,7 @@ import { Instagram, Facebook, MapPin, Phone, Mail } from "lucide-react";
 
 const Footer = () => {
   return (
-    <footer className="bg-charcoal border-t border-border">
+    <footer className="bg-muted border-t border-border">
       <div className="container-tight py-16">
         <div className="grid md:grid-cols-3 gap-12">
           {/* Brand */}
