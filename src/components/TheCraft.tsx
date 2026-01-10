@@ -21,7 +21,7 @@ const craftPoints = [
 
 const TheCraft = () => {
   return (
-    <section className="section-padding bg-gradient-dark overflow-hidden">
+    <section className="section-padding bg-gradient-warm overflow-hidden">
       <div className="container-tight">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
           {/* Image */}
