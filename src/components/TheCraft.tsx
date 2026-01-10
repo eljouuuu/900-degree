@@ -1,4 +1,5 @@
 import craftImage from "@/assets/craft-dough.jpg";
+import { AnimatedSection } from "@/hooks/use-scroll-animation";
 
 const craftPoints = [
   {
@@ -25,8 +26,8 @@ const TheCraft = () => {
       <div className="container-tight">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
           {/* Image */}
-          <div className="relative order-2 lg:order-1">
-            <div className="aspect-[4:3] rounded-lg overflow-hidden">
+          <AnimatedSection animation="fade-right" className="relative order-2 lg:order-1">
+            <div className="aspect-[4/3] rounded-lg overflow-hidden">
               <img 
                 src={craftImage} 
                 alt="Artisan pizza making"
@@ -36,35 +37,40 @@ const TheCraft = () => {
             {/* Decorative element */}
             <div className="absolute -bottom-6 -right-6 w-32 h-32 border-2 border-fire/20 rounded-lg -z-10" />
             <div className="absolute -top-6 -left-6 w-24 h-24 bg-fire/10 rounded-lg -z-10" />
-          </div>
+          </AnimatedSection>
 
           {/* Content */}
           <div className="order-1 lg:order-2">
-            <span className="text-fire text-sm font-body tracking-widest uppercase mb-4 block">
-              Our Philosophy
-            </span>
-            <h2 className="heading-lg font-display text-foreground mb-8">
-              Built Around
-              <br />
-              <span className="text-gradient-fire">the Pizza.</span>
-            </h2>
+            <AnimatedSection animation="fade-left">
+              <span className="text-fire text-sm font-body tracking-widest uppercase mb-4 block">
+                Our Philosophy
+              </span>
+              <h2 className="heading-lg font-display text-foreground mb-8">
+                Built Around
+                <br />
+                <span className="text-gradient-fire">the Pizza.</span>
+              </h2>
+            </AnimatedSection>
 
             <div className="space-y-6">
               {craftPoints.map((point, index) => (
-                <div 
+                <AnimatedSection
                   key={index}
-                  className="group flex gap-4"
+                  delay={index * 100}
+                  animation="fade-left"
                 >
-                  <div className="flex-shrink-0 w-1 bg-border group-hover:bg-fire transition-colors duration-300 rounded-full" />
-                  <div>
-                    <h3 className="font-display text-lg text-foreground mb-1">
-                      {point.title}
-                    </h3>
-                    <p className="font-body text-muted-foreground text-sm leading-relaxed">
-                      {point.description}
-                    </p>
+                  <div className="group flex gap-4">
+                    <div className="flex-shrink-0 w-1 bg-border group-hover:bg-fire transition-colors duration-300 rounded-full" />
+                    <div>
+                      <h3 className="font-display text-lg text-foreground mb-1">
+                        {point.title}
+                      </h3>
+                      <p className="font-body text-muted-foreground text-sm leading-relaxed">
+                        {point.description}
+                      </p>
+                    </div>
                   </div>
-                </div>
+                </AnimatedSection>
               ))}
             </div>
           </div>

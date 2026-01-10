@@ -2,6 +2,7 @@ import pizzaMargherita from "@/assets/pizza-margherita.jpg";
 import pizzaPicante from "@/assets/pizza-picante.jpg";
 import pizzaQuattro from "@/assets/pizza-quattro.jpg";
 import garlicBread from "@/assets/garlic-bread.jpg";
+import { AnimatedSection } from "@/hooks/use-scroll-animation";
 
 const menuItems = [
   {
@@ -35,53 +36,56 @@ const SignatureItems = () => {
     <section className="section-padding bg-background">
       <div className="container-tight">
         {/* Section Header */}
-        <div className="text-center mb-16">
+        <AnimatedSection className="text-center mb-16">
           <span className="text-fire text-sm font-body tracking-widest uppercase mb-4 block">
             Fan Favorites
           </span>
           <h2 className="heading-lg font-display text-foreground">
             Signature Creations
           </h2>
-        </div>
+        </AnimatedSection>
 
         {/* Menu Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {menuItems.map((item, index) => (
-            <div 
+            <AnimatedSection
               key={index}
-              className="group relative bg-card rounded-lg overflow-hidden border border-border hover:border-fire/30 transition-all duration-500"
+              delay={index * 100}
+              animation="fade-up"
             >
-              {/* Image */}
-              <div className="aspect-square overflow-hidden">
-                <img 
-                  src={item.image} 
-                  alt={item.name}
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-              </div>
-              
-              {/* Tag */}
-              <div className="absolute top-4 left-4">
-                <span className="px-3 py-1 bg-background/90 backdrop-blur-sm text-fire text-xs font-body tracking-wider uppercase rounded-full border border-fire/20">
-                  {item.tag}
-                </span>
-              </div>
+              <div className="group relative bg-card rounded-lg overflow-hidden border border-border hover:border-fire/30 transition-all duration-500">
+                {/* Image */}
+                <div className="aspect-square overflow-hidden">
+                  <img 
+                    src={item.image} 
+                    alt={item.name}
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                </div>
+                
+                {/* Tag */}
+                <div className="absolute top-4 left-4">
+                  <span className="px-3 py-1 bg-background/90 backdrop-blur-sm text-fire text-xs font-body tracking-wider uppercase rounded-full border border-fire/20">
+                    {item.tag}
+                  </span>
+                </div>
 
-              {/* Content Overlay */}
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-background via-background/95 to-transparent p-6 pt-20">
-                <h3 className="font-display text-2xl text-foreground mb-2">
-                  {item.name}
-                </h3>
-                <p className="font-body text-sm text-muted-foreground leading-relaxed">
-                  {item.description}
-                </p>
+                {/* Content Overlay */}
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-background via-background/95 to-transparent p-6 pt-20">
+                  <h3 className="font-display text-2xl text-foreground mb-2">
+                    {item.name}
+                  </h3>
+                  <p className="font-body text-sm text-muted-foreground leading-relaxed">
+                    {item.description}
+                  </p>
+                </div>
               </div>
-            </div>
+            </AnimatedSection>
           ))}
         </div>
 
         {/* More items teaser */}
-        <div className="text-center mt-12">
+        <AnimatedSection className="text-center mt-12" delay={400}>
           <p className="text-muted-foreground font-body mb-2">
             Plus Neapolitan, Pesto, Chicken Alfredo, Spinach Ravioli & more
           </p>
@@ -94,7 +98,7 @@ const SignatureItems = () => {
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
             </svg>
           </a>
-        </div>
+        </AnimatedSection>
       </div>
     </section>
   );
