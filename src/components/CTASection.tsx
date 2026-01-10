@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { MapPin, Phone } from "lucide-react";
+import { AnimatedSection } from "@/hooks/use-scroll-animation";
 
 const CTASection = () => {
   return (
@@ -8,7 +9,7 @@ const CTASection = () => {
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-fire/10 rounded-full blur-3xl" />
       
       <div className="container-tight relative z-10">
-        <div className="text-center max-w-3xl mx-auto">
+        <AnimatedSection animation="scale" className="text-center max-w-3xl mx-auto">
           <span className="text-fire text-sm font-body tracking-widest uppercase mb-4 block">
             Ready?
           </span>
@@ -47,7 +48,7 @@ const CTASection = () => {
               <span className="font-body">Call Us</span>
             </a>
           </div>
-        </div>
+        </AnimatedSection>
       </div>
     </section>
   );
